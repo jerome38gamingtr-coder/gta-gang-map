@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gang Map</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #map {
+            width: 100vw;
+            height: 100vh;
+            background: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script>
+
+const map = L.map('map', {
+    crs: L.CRS.Simple,
+    minZoom: -2
+});
+
+const bounds = [[-4000,-4000], [8000,8000]];
+
+L.imageOverlay('map.jpg', bounds).addTo(map);
+
+map.fitBounds(bounds);
+
+</script>
+
+</body>
+</html>
